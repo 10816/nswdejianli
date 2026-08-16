@@ -1,0 +1,2207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+    <meta name="description" content="倪诗薇 · 知识产权专业准大一新生 · AI训练师 · 绿野简历 · 开源分享" />
+    <title>倪诗薇 · 绿野简历</title>
+    <style>
+        /* ===== 五彩斑斓的绿 · 流光配色体系 ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            /* 绿色主色系 */
+            --green-deep: #0a1f0a;
+            --green-dark: #0f2f0f;
+            --green-forest: #1a4a1a;
+            --green-emerald: #2d7a3a;
+            --green-mint: #6bc47f;
+            --green-light: #a8e6b5;
+            --green-pale: #d4f5d8;
+            --green-neon: #7aff9a;
+            --green-glow: rgba(90, 255, 130, 0.15);
+
+            /* 辅助色系 */
+            --gold: #d4a843;
+            --gold-light: #e8c96a;
+            --amber: #e8a840;
+            --teal: #3dd6c8;
+            --teal-glow: rgba(61, 214, 200, 0.15);
+            --rose: #e8a0b0;
+            --rose-glow: rgba(232, 160, 176, 0.1);
+            --purple: #a78bfa;
+            --warm-white: #f5f0e8;
+
+            /* 语义化色 */
+            --accent: var(--gold);
+            --accent-secondary: var(--teal);
+            --surface: rgba(20, 50, 25, 0.65);
+            --surface-elevated: rgba(28, 58, 28, 0.82);
+            --text-primary: #e8f5e8;
+            --text-secondary: #8ab892;
+            --border-subtle: rgba(90, 255, 130, 0.08);
+            --border-active: rgba(90, 255, 130, 0.2);
+
+            /* 动画与阴影 */
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-card: 0 8px 40px rgba(0, 255, 80, 0.06);
+            --shadow-elevated: 0 16px 60px rgba(0, 200, 80, 0.1);
+            --shadow-glow: 0 0 80px rgba(90, 255, 130, 0.15);
+
+            --radius: 18px;
+            --radius-sm: 12px;
+            --font: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-mono: "SF Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
+            --touch-size: 48px;
+            --bg-start: #071a07;
+            --bg-end: #0f2f0f;
+        }
+
+        [data-theme="dark"] {
+            --bg-start: #050f05;
+            --bg-end: #0f2a0f;
+            --surface: rgba(10, 30, 12, 0.78);
+            --surface-elevated: rgba(18, 42, 20, 0.88);
+            --text-primary: #d4f0d4;
+            --text-secondary: #7aaa82;
+            --border-subtle: rgba(70, 220, 120, 0.07);
+            --shadow-card: 0 8px 40px rgba(0, 200, 80, 0.04);
+        }
+
+        [data-theme="light"] {
+            --bg-start: #e8f5e8;
+            --bg-end: #c8e8c8;
+            --surface: rgba(255, 255, 255, 0.6);
+            --surface-elevated: rgba(255, 255, 255, 0.75);
+            --text-primary: #0f2a0f;
+            --text-secondary: #2d6a3a;
+            --border-subtle: rgba(60, 180, 100, 0.12);
+            --border-active: rgba(60, 180, 100, 0.25);
+            --shadow-card: 0 8px 40px rgba(0, 100, 50, 0.06);
+            --gold: #b8902a;
+            --gold-light: #d4a843;
+            --teal: #2aada0;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font);
+            background: linear-gradient(145deg, var(--bg-start), var(--bg-end));
+            color: var(--text-primary);
+            line-height: 1.75;
+            min-height: 100vh;
+            padding-top: 68px;
+            transition: background 0.5s ease, color 0.5s ease;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+            letter-spacing: 0.01em;
+            position: relative;
+        }
+        /* 鼠标跟随聚光灯 */
+        body::before {
+            content: ''; position: fixed; pointer-events: none; z-index: 0;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(70,130,255,0.07) 0%, rgba(100,160,240,0.04) 30%, transparent 70%);
+            border-radius: 50%; transform: translate(-50%, -50%);
+            top: 0; left: 0; opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+        body.spotlight-active::before { opacity: 1; }
+        [data-theme="light"] body::before {
+            background: radial-gradient(circle, rgba(40,80,200,0.06) 0%, rgba(60,130,230,0.03) 30%, transparent 70%);
+        }
+
+        /* ===== 滚动进度条 ===== */
+        .scroll-progress {
+            position: fixed; top: 0; left: 0; height: 3px;
+            background: linear-gradient(90deg, #6bc47f, #3dd6c8, #70a0ff, #e8a840, #ff8040, #6bc47f);
+            background-size: 200% 100%;
+            animation: progressShimmer 2s linear infinite;
+            z-index: 1001; width: 0%; transition: width 0.1s linear;
+            border-radius: 0 2px 2px 0; box-shadow: 0 0 12px rgba(100,180,255,0.4);
+        }
+        @keyframes progressShimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+
+        /* ===== 三色主题标识 ===== */
+        [data-section-theme="green"] { --theme-main: #6bc47f; --theme-glow: rgba(107, 196, 127, 0.5); --theme-accent: #7aff9a; }
+        [data-section-theme="blue"] { --theme-main: #70a0ff; --theme-glow: rgba(112, 160, 255, 0.5); --theme-accent: #90c0ff; }
+        [data-section-theme="orange"] { --theme-main: #ff8040; --theme-glow: rgba(255, 128, 64, 0.5); --theme-accent: #ffa060; }
+
+        /* section 主题色边框 */
+        section[data-section-theme] {
+            border-top: 1px solid transparent;
+            transition: border-color 0.6s;
+        }
+        section[data-section-theme].door-revealed {
+            border-top-color: var(--theme-glow);
+            animation: rainbowBorder 3s linear infinite;
+        }
+        @keyframes rainbowBorder {
+            0% { border-top-color: #ff4444; box-shadow: 0 -4px 20px rgba(255,68,68,0.15); }
+            17% { border-top-color: #ffcc00; box-shadow: 0 -4px 20px rgba(255,204,0,0.15); }
+            33% { border-top-color: #44ff44; box-shadow: 0 -4px 20px rgba(68,255,68,0.15); }
+            50% { border-top-color: #44ccff; box-shadow: 0 -4px 20px rgba(68,204,255,0.15); }
+            67% { border-top-color: #8844ff; box-shadow: 0 -4px 20px rgba(136,68,255,0.15); }
+            83% { border-top-color: #ff44cc; box-shadow: 0 -4px 20px rgba(255,68,204,0.15); }
+            100% { border-top-color: #ff4444; box-shadow: 0 -4px 20px rgba(255,68,68,0.15); }
+        }
+
+        .section-title::after {
+            background: linear-gradient(90deg, var(--theme-main, #6bc47f), var(--theme-accent, #7aff9a), transparent);
+        }
+
+        /* ===== 开门动画覆盖层 ===== */
+        .door-overlay {
+            position: fixed; inset: 0; z-index: 9998; pointer-events: none;
+            opacity: 0; transition: opacity 0.15s;
+            perspective: 1200px;
+        }
+        .door-overlay.active { opacity: 1; }
+        .door-panel {
+            position: absolute; left: 0; right: 0; height: 50vh;
+            transition: transform 0.8s cubic-bezier(0.55, 0.06, 0.28, 0.96);
+            overflow: hidden;
+        }
+        .door-panel.top {
+            top: 0; transform-origin: top center;
+            background: conic-gradient(from 0deg at 50% 100%, #ff4444, #ff8844, #ffcc00, #44ff44, #44ccff, #8844ff, #ff44cc, #ff4444);
+            background-size: 200% 200%;
+            animation: rainbowShift 3s linear infinite;
+        }
+        .door-panel.bottom {
+            bottom: 0; transform-origin: bottom center;
+            background: conic-gradient(from 180deg at 50% 0%, #ff4444, #ff8844, #ffcc00, #44ff44, #44ccff, #8844ff, #ff44cc, #ff4444);
+            background-size: 200% 200%;
+            animation: rainbowShift 3s linear infinite reverse;
+        }
+        @keyframes rainbowShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        .door-overlay.open .door-panel.top { transform: perspective(800px) rotateX(-75deg); }
+        .door-overlay.open .door-panel.bottom { transform: perspective(800px) rotateX(75deg); }
+
+        /* 门面板上的闪烁星光 */
+        .door-sparkle {
+            position: absolute; width: 4px; height: 4px; border-radius: 50%;
+            background: white; box-shadow: 0 0 8px 2px rgba(255,255,255,0.9);
+            animation: sparkleTwinkle 1.5s ease-in-out infinite;
+        }
+        @keyframes sparkleTwinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* 门缝强光 */
+        .door-seam {
+            position: absolute; left: 0; right: 0; top: 50%; height: 0;
+            z-index: 1; transition: all 0.6s ease-out;
+            box-shadow: 0 0 0 0 rgba(255,255,255,0);
+        }
+        .door-overlay.active .door-seam {
+            height: 4px; transform: translateY(-2px);
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.9), #fff, rgba(255,255,255,0.9), transparent);
+            box-shadow: 0 0 30px 10px rgba(255,255,255,0.7), 0 0 80px 25px rgba(255,200,100,0.5);
+            animation: seamRainbow 1.5s linear infinite;
+        }
+        @keyframes seamRainbow {
+            0%, 100% { box-shadow: 0 0 30px 10px rgba(255,255,255,0.7), 0 0 80px 25px rgba(255,100,100,0.5); }
+            33% { box-shadow: 0 0 30px 10px rgba(255,255,255,0.7), 0 0 80px 25px rgba(100,255,100,0.5); }
+            66% { box-shadow: 0 0 30px 10px rgba(255,255,255,0.7), 0 0 80px 25px rgba(100,100,255,0.5); }
+        }
+        .door-overlay.open .door-seam {
+            height: 0; box-shadow: 0 0 0 0 transparent; opacity: 0;
+            transition: all 0.3s ease-out;
+        }
+
+        /* 开门时彩虹光线爆发 */
+        .door-ray {
+            position: absolute; left: 50%; top: 50%; width: 2px; height: 0;
+            background: white; transform-origin: center top;
+            opacity: 0; transition: all 0.4s ease-out;
+        }
+        .door-overlay.open .door-ray {
+            height: 60vh; opacity: 0.7;
+            transition: all 0.8s cubic-bezier(0.25, 0, 0, 1);
+        }
+
+        /* 彩虹光环——门打开时从中心扩散 */
+        .door-overlay::after {
+            content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 0; height: 0; border-radius: 50%;
+            background: radial-gradient(circle,
+                rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 30%,
+                rgba(255,68,68,0.3) 40%, rgba(255,204,0,0.3) 50%,
+                rgba(68,255,68,0.3) 60%, rgba(68,204,255,0.3) 70%,
+                rgba(136,68,255,0.3) 80%, transparent 100%
+            );
+            transition: all 0.9s cubic-bezier(0.25, 0, 0, 1);
+            pointer-events: none; z-index: 0;
+        }
+        .door-overlay.open::after {
+            width: 200vmax; height: 200vmax;
+            transition: all 0.6s ease-out;
+        }
+
+        /* ===== 粒子背景 ===== */
+        #particles-canvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; pointer-events: none; opacity: 0.5;
+        }
+
+        /* ===== 浮动装饰 ===== */
+        .floating-decorations { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+        .floating-orb {
+            position: absolute; border-radius: 50%;
+            background: radial-gradient(circle, var(--green-glow) 0%, transparent 70%);
+            animation: floatOrb 8s ease-in-out infinite;
+        }
+        .orb-1 { width: 300px; height: 300px; top: 10%; left: 5%; animation-delay: 0s; background: radial-gradient(circle, rgba(90,255,130,0.08) 0%, transparent 70%); }
+        .orb-2 { width: 250px; height: 250px; top: 50%; right: 3%; animation-delay: -2s; background: radial-gradient(circle, var(--teal-glow) 0%, transparent 70%); }
+        .orb-3 { width: 200px; height: 200px; top: 75%; left: 15%; animation-delay: -4s; background: radial-gradient(circle, rgba(212,168,67,0.06) 0%, transparent 70%); }
+        .orb-4 { width: 180px; height: 180px; top: 30%; right: 20%; animation-delay: -6s; background: radial-gradient(circle, var(--rose-glow) 0%, transparent 70%); }
+        .orb-5 { width: 220px; height: 220px; top: 85%; right: 10%; animation-delay: -3s; background: radial-gradient(circle, var(--teal-glow) 0%, transparent 70%); }
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.5; }
+            25% { transform: translate(30px, -40px) scale(1.15); opacity: 0.8; }
+            50% { transform: translate(-20px, -20px) scale(0.9); opacity: 0.6; }
+            75% { transform: translate(-35px, 25px) scale(1.1); opacity: 0.7; }
+        }
+
+        /* ===== 滚动条 ===== */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--green-emerald); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--green-mint); }
+
+        /* ===== 容器 ===== */
+        .container { max-width: 900px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+
+        /* ===== 导航栏 ===== */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(7, 26, 7, 0.78);
+            backdrop-filter: blur(20px) saturate(1.6);
+            -webkit-backdrop-filter: blur(20px) saturate(1.6);
+            padding: 0 16px; height: 62px;
+            display: flex; align-items: center; justify-content: space-between;
+            border-bottom: 1px solid rgba(90, 255, 130, 0.08);
+            box-shadow: 0 1px 0 rgba(255,255,255,0.03);
+            transition: background 0.5s ease;
+        }
+        [data-theme="light"] .navbar {
+            background: rgba(200, 240, 200, 0.72);
+            border-bottom-color: rgba(60, 180, 100, 0.1);
+        }
+        .navbar-brand {
+            font-size: 1.1rem; font-weight: 800; color: var(--text-primary);
+            text-decoration: none; display: flex; align-items: center; gap: 8px;
+            min-height: var(--touch-size); padding: 0 6px; letter-spacing: 0.02em;
+            background: linear-gradient(135deg, var(--green-mint), var(--green-neon), var(--gold-light));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .navbar-brand span { -webkit-text-fill-color: var(--text-secondary); font-weight: 300; }
+        .navbar-links { display: flex; gap: 2px; list-style: none; align-items: center; }
+        .navbar-links a {
+            color: rgba(200, 240, 200, 0.55); text-decoration: none; font-size: 0.8rem;
+            padding: 8px 14px; border-radius: 10px; transition: all 0.3s ease;
+            font-weight: 500; min-height: var(--touch-size); display: flex; align-items: center;
+        }
+        .navbar-links a:hover, .navbar-links a:focus-visible {
+            color: var(--green-neon); background: rgba(90, 255, 130, 0.06);
+        }
+        .navbar-links a.active { color: var(--green-neon); background: rgba(90, 255, 130, 0.1); }
+        [data-theme="light"] .navbar-links a { color: rgba(20, 60, 30, 0.5); }
+        [data-theme="light"] .navbar-links a:hover, [data-theme="light"] .navbar-links a.active { color: var(--green-emerald); background: rgba(60, 180, 100, 0.08); }
+        .navbar-actions { display: flex; align-items: center; gap: 4px; }
+        .navbar-actions button {
+            background: none; border: none; color: rgba(200, 240, 200, 0.55);
+            width: var(--touch-size); height: var(--touch-size); border-radius: 10px;
+            cursor: pointer; font-size: 1.1rem; transition: all 0.3s ease;
+            display: flex; align-items: center; justify-content: center; touch-action: manipulation;
+        }
+        .navbar-actions button:hover, .navbar-actions button:focus-visible {
+            color: var(--green-neon); background: rgba(90, 255, 130, 0.06);
+        }
+        .navbar-actions button.active-btn { color: var(--gold); background: rgba(212,168,67,0.1); }
+        [data-theme="light"] .navbar-actions button { color: rgba(20, 60, 30, 0.45); }
+        [data-theme="light"] .navbar-actions button:hover { color: var(--green-emerald); background: rgba(60, 180, 100, 0.08); }
+        .hamburger { display: none; flex-direction: column; gap: 4px; background: none; border: none; cursor: pointer; padding: 8px; width: var(--touch-size); height: var(--touch-size); align-items: center; justify-content: center; }
+        .hamburger span { width: 22px; height: 2px; background: var(--text-primary); border-radius: 2px; display: block; transition: all 0.3s ease; }
+        [data-theme="light"] .hamburger span { background: var(--green-dark); }
+
+        /* ===== 拖拽提示条 ===== */
+        .drag-hint {
+            position: fixed; top: 62px; left: 0; right: 0; z-index: 999;
+            background: linear-gradient(135deg, rgba(212,168,67,0.15), rgba(232,168,64,0.1));
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            padding: 10px 20px; text-align: center; font-size: 0.82rem;
+            color: var(--gold-light); display: none; align-items: center; justify-content: center;
+            gap: 12px; border-bottom: 1px solid rgba(212,168,67,0.15);
+            animation: slideDown 0.3s var(--ease-spring);
+        }
+        .drag-hint.show { display: flex; }
+        .drag-hint button { background: none; border: none; color: var(--gold-light); cursor: pointer; font-size: 1rem; padding: 4px; }
+        @keyframes slideDown { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        /* ===== Hero ===== */
+        .hero {
+            padding: 56px 0 48px; position: relative; overflow: hidden;
+            border-bottom: 1px solid rgba(90, 255, 130, 0.05);
+        }
+        .hero::before {
+            content: ''; position: absolute; top: -40%; right: -20%;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(90, 255, 130, 0.06) 0%, transparent 70%);
+            border-radius: 50%; pointer-events: none;
+            animation: pulseGlow 6s ease-in-out infinite alternate;
+        }
+        .hero::after {
+            content: ''; position: absolute; bottom: -30%; left: -10%;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(61, 214, 200, 0.04) 0%, transparent 70%);
+            border-radius: 50%; pointer-events: none;
+            animation: pulseGlow 8s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes pulseGlow {
+            0% { transform: scale(1) translate(0, 0); opacity: 0.4; }
+            100% { transform: scale(1.3) translate(20px, -20px); opacity: 1; }
+        }
+        .hero .container { position: relative; z-index: 1; }
+        .hero-grid { display: flex; align-items: center; gap: 44px; }
+        .hero-content { flex: 1; }
+        .hero h1 {
+            font-size: 3.2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15;
+            background: linear-gradient(135deg, var(--green-pale), var(--green-neon), var(--gold-light), var(--teal), var(--green-mint), var(--green-light));
+            background-size: 400% 400%;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            animation: gradientShift 10s ease-in-out infinite alternate;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .hero h1 small {
+            font-size: 1.1rem; font-weight: 400; -webkit-text-fill-color: var(--text-secondary);
+            display: block; margin-top: 2px; background: none;
+        }
+        .hero .subtitle {
+            font-size: 1.05rem; color: var(--text-secondary); max-width: 560px;
+            margin: 14px 0 20px; line-height: 1.85; min-height: 3.7em;
+            text-shadow: 0 0 40px rgba(90, 255, 130, 0.02);
+        }
+        .hero .subtitle .cursor {
+            display: inline-block; width: 2px; height: 1.1em; background: var(--green-neon);
+            margin-left: 2px; vertical-align: text-bottom; animation: blink 0.8s step-end infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+        .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+        .hero-tags .tag {
+            background: rgba(90, 255, 130, 0.05); color: var(--green-light);
+            border: 1px solid rgba(90, 255, 130, 0.08); font-size: 0.75rem;
+            padding: 5px 18px; border-radius: 24px; font-weight: 500;
+            backdrop-filter: blur(4px); transition: all 0.3s ease;
+            animation: tagFloat 4s ease-in-out infinite alternate;
+        }
+        .hero-tags .tag:nth-child(2) { animation-delay: 0.2s; }
+        .hero-tags .tag:nth-child(3) { animation-delay: 0.4s; }
+        .hero-tags .tag:nth-child(4) { animation-delay: 0.6s; }
+        .hero-tags .tag:nth-child(5) { animation-delay: 0.8s; }
+        @keyframes tagFloat { 0% { transform: translateY(0) scale(1); } 100% { transform: translateY(-3px) scale(1.02); } }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 12px 32px; min-height: var(--touch-size); border-radius: 40px;
+            font-weight: 600; font-size: 0.9rem; text-decoration: none;
+            transition: all 0.35s var(--ease-spring); border: none; cursor: pointer;
+            touch-action: manipulation; position: relative; overflow: hidden;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--green-emerald), var(--green-mint));
+            color: #0a1f0a; box-shadow: 0 4px 30px rgba(90, 255, 130, 0.15);
+        }
+        .btn-primary:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 8px 40px rgba(90, 255, 130, 0.25); }
+        .btn-outline {
+            background: transparent; color: var(--text-primary);
+            border: 1.5px solid rgba(90, 255, 130, 0.15); backdrop-filter: blur(4px);
+        }
+        .btn-outline:hover { background: rgba(90, 255, 130, 0.04); border-color: rgba(90, 255, 130, 0.3); transform: translateY(-3px); }
+        .hero-avatar {
+            width: 140px; height: 140px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--green-emerald), var(--green-mint), var(--teal), var(--gold-light));
+            background-size: 300% 300%;
+            animation: avatarGlow 4s ease-in-out infinite alternate;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 3.4rem; font-weight: 800; color: #0a1f0a; flex-shrink: 0;
+            box-shadow: 0 0 60px rgba(90, 255, 130, 0.1), 0 12px 40px rgba(0, 0, 0, 0.3);
+            border: 3px solid rgba(90, 255, 130, 0.1); position: relative;
+        }
+        .hero-avatar::after {
+            content: ''; position: absolute; inset: -6px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--green-neon), transparent, var(--teal), transparent, var(--gold));
+            opacity: 0.2; z-index: -1; animation: spinGlow 8s linear infinite;
+        }
+        @keyframes avatarGlow {
+            0% { background-position: 0% 50%; box-shadow: 0 0 40px rgba(90, 255, 130, 0.05); }
+            100% { background-position: 100% 50%; box-shadow: 0 0 80px rgba(90, 255, 130, 0.15); }
+        }
+        @keyframes spinGlow { 0% { transform: rotate(0deg) scale(1); } 100% { transform: rotate(360deg) scale(1.1); } }
+
+        /* ===== 滚动渐显系统 ===== */
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s var(--ease-smooth), transform 0.8s var(--ease-smooth); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-left { transform: translateX(-60px); }
+        .reveal-left.visible { transform: translateX(0); }
+        .reveal-right { transform: translateX(60px); }
+        .reveal-right.visible { transform: translateX(0); }
+        .reveal-scale { transform: scale(0.85); }
+        .reveal-scale.visible { transform: scale(1); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* ===== 通用 ===== */
+        .section { padding: 48px 0 36px; position: relative; }
+        .section-alt {
+            background: rgba(20, 50, 25, 0.2); backdrop-filter: blur(4px);
+            border-top: 1px solid rgba(90, 255, 130, 0.03); border-bottom: 1px solid rgba(90, 255, 130, 0.03);
+        }
+        [data-theme="light"] .section-alt { background: rgba(200, 240, 200, 0.12); }
+        .section-title {
+            font-size: 1.7rem; font-weight: 700; letter-spacing: -0.02em;
+            margin-bottom: 28px; display: inline-block;
+            background: linear-gradient(135deg, var(--green-light), var(--green-neon), var(--teal));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .section-title::after {
+            content: ''; position: absolute; left: 0; bottom: -6px; width: 48px; height: 3px;
+            background: linear-gradient(90deg, var(--green-emerald), var(--green-neon), var(--gold));
+            border-radius: 4px; filter: blur(2px); animation: titleBar 3s ease-in-out infinite alternate;
+        }
+        @keyframes titleBar { 0% { width: 48px; opacity: 0.5; } 100% { width: 80px; opacity: 1; } }
+
+        /* ===== 卡片 ===== */
+        .card {
+            background: var(--surface); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border-radius: var(--radius); box-shadow: var(--shadow-card);
+            padding: 28px 32px; margin-bottom: 20px;
+            border: 1px solid var(--border-subtle);
+            transition: all 0.4s var(--ease-spring); position: relative; overflow: hidden;
+            transform-style: preserve-3d; perspective: 1000px;
+        }
+        .card::before {
+            content: ''; position: absolute; top: -50%; right: -50%; width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(90, 255, 130, 0.02) 0%, transparent 70%); pointer-events: none;
+        }
+        .card::after {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent); opacity: 0; transition: opacity 0.4s;
+        }
+        .card:hover { box-shadow: var(--shadow-elevated); border-color: var(--border-active); }
+        .card:hover::after { opacity: 1; }
+        .card.drag-over { border-color: var(--gold); box-shadow: 0 0 40px rgba(212,168,67,0.15); }
+        [data-theme="light"] .card { background: rgba(255, 255, 255, 0.55); }
+        [data-theme="light"] .card:hover { border-color: rgba(60, 180, 100, 0.18); }
+
+        /* ===== 拖拽手柄 ===== */
+        .drag-handle {
+            display: none; position: absolute; top: 12px; right: 12px; width: 32px; height: 32px;
+            cursor: grab; color: var(--text-secondary); font-size: 1.1rem;
+            align-items: center; justify-content: center; border-radius: 8px;
+            background: rgba(90, 255, 130, 0.04); z-index: 10; transition: all 0.3s;
+        }
+        .drag-handle.show { display: flex; }
+        .drag-handle:hover { background: rgba(90, 255, 130, 0.1); color: var(--green-neon); }
+        .drag-handle:active { cursor: grabbing; }
+        section.draggable { cursor: default; transition: opacity 0.3s; }
+        section.dragging { opacity: 0.4; }
+
+        /* ===== 亮点 ===== */
+        .highlights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+        .highlight-card {
+            background: var(--surface); backdrop-filter: blur(8px);
+            padding: 22px 14px; border-radius: var(--radius); box-shadow: var(--shadow-card);
+            border: 1px solid var(--border-subtle); text-align: center;
+            transition: all 0.4s var(--ease-spring); position: relative; overflow: hidden;
+            transform-style: preserve-3d; perspective: 1000px;
+        }
+        .highlight-card::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(90, 255, 130, 0.02), transparent); pointer-events: none;
+        }
+        .highlight-card:hover { transform: translateY(-6px) scale(1.03); box-shadow: var(--shadow-elevated); border-color: var(--border-active); }
+        .highlight-card .num { font-size: 2.2rem; font-weight: 800; line-height: 1.2; display: block; }
+        .highlight-card .label { font-size: 0.8rem; color: var(--text-secondary); margin-top: 6px; font-weight: 500; }
+
+        /* ===== Tabs ===== */
+        .tabs-nav { display: flex; gap: 4px; border-bottom: 1px solid rgba(90, 255, 130, 0.06); margin-bottom: 24px; flex-wrap: wrap; }
+        .tabs-nav button {
+            background: none; border: none; padding: 10px 24px; font-size: 0.85rem;
+            font-weight: 600; color: var(--text-secondary); cursor: pointer;
+            border-bottom: 3px solid transparent; margin-bottom: -1px;
+            transition: all 0.3s ease; font-family: var(--font); min-height: var(--touch-size);
+            touch-action: manipulation; position: relative;
+        }
+        .tabs-nav button::after {
+            content: ''; position: absolute; bottom: -1px; left: 50%; right: 50%; height: 3px;
+            background: linear-gradient(90deg, var(--green-emerald), var(--green-neon), var(--teal));
+            border-radius: 4px; transition: all 0.4s ease; filter: blur(2px);
+        }
+        .tabs-nav button[aria-selected="true"] { color: var(--green-neon); }
+        .tabs-nav button[aria-selected="true"]::after { left: 20%; right: 20%; }
+        .tabs-nav button:hover { color: var(--green-light); }
+        .tab-panel { display: none; animation: fadeSlide 0.4s ease; }
+        .tab-panel.active { display: block; }
+        @keyframes fadeSlide { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+        /* ===== 经历 ===== */
+        .exp-item { margin-bottom: 22px; padding-bottom: 22px; border-bottom: 1px solid rgba(90, 255, 130, 0.04); }
+        .exp-item:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+        .exp-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 2px; }
+        .exp-header h3 { font-size: 1.05rem; font-weight: 700; color: var(--text-primary); }
+        .exp-header .date { font-size: 0.75rem; color: var(--text-secondary); background: rgba(90, 255, 130, 0.04); padding: 3px 16px; border-radius: 14px; font-weight: 400; border: 1px solid rgba(90, 255, 130, 0.04); }
+        .exp-org { font-weight: 500; color: var(--green-mint); font-size: 0.85rem; margin-bottom: 8px; }
+        .exp-desc { list-style: none; padding: 0; }
+        .exp-desc li { position: relative; padding-left: 22px; margin-bottom: 5px; font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; }
+        .exp-desc li::before { content: '🌱'; position: absolute; left: 0; top: 0.1rem; font-size: 0.7rem; }
+        .exp-tag { font-size: 0.6rem; font-weight: 600; text-transform: uppercase; padding: 2px 14px; border-radius: 14px; background: rgba(90, 255, 130, 0.06); color: var(--green-mint); margin-left: 8px; border: 1px solid rgba(90, 255, 130, 0.04); }
+
+        /* ===== 项目 ===== */
+        .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .project-card {
+            background: var(--surface); backdrop-filter: blur(8px);
+            border: 1px solid var(--border-subtle); border-radius: var(--radius);
+            padding: 24px 22px; transition: all 0.4s var(--ease-spring);
+            box-shadow: var(--shadow-card); position: relative; overflow: hidden;
+            transform-style: preserve-3d; perspective: 1000px;
+        }
+        .project-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(90, 255, 130, 0.02), transparent); pointer-events: none; }
+        .project-card:hover { box-shadow: var(--shadow-elevated); border-color: var(--border-active); }
+        .project-card h4 { font-size: 1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 2px; }
+        .project-card .tech { font-size: 0.7rem; color: var(--text-secondary); margin-bottom: 8px; font-weight: 400; font-family: var(--font-mono); letter-spacing: 0.04em; }
+        .project-card p { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; }
+        .project-card .tags { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px; }
+        .project-card .tags .tag { background: rgba(90, 255, 130, 0.04); color: var(--text-secondary); font-size: 0.65rem; padding: 2px 14px; border-radius: 14px; font-weight: 500; border: 1px solid rgba(90, 255, 130, 0.04); }
+
+        /* ===== 技能 ===== */
+        .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+        .skill-group h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 14px; color: var(--green-mint); }
+        .skill-item { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+        .skill-item .name { font-size: 0.85rem; font-weight: 500; min-width: 80px; flex-shrink: 0; color: var(--text-primary); }
+        .skill-item .bar { flex: 1; height: 6px; background: rgba(90, 255, 130, 0.04); border-radius: 6px; overflow: hidden; }
+        .skill-item .bar .fill { height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--green-emerald), var(--green-neon), var(--teal)); width: 0%; transition: width 1s var(--ease-spring); box-shadow: 0 0 20px rgba(90, 255, 130, 0.08); }
+        .skill-item .level { font-size: 0.7rem; color: var(--text-secondary); min-width: 40px; text-align: right; }
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+        .skill-tags .tag { background: rgba(90, 255, 130, 0.04); color: var(--text-secondary); font-size: 0.75rem; padding: 5px 18px; border-radius: 18px; font-weight: 500; border: 1px solid rgba(90, 255, 130, 0.04); transition: all 0.3s ease; }
+        .skill-tags .tag:hover { background: rgba(90, 255, 130, 0.06); border-color: rgba(90, 255, 130, 0.08); transform: scale(1.02); }
+
+        /* ===== 教育 ===== */
+        .edu-item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 4px; }
+        .edu-item h3 { font-size: 1.05rem; font-weight: 700; color: var(--text-primary); }
+        .edu-item .meta { font-size: 0.8rem; color: var(--text-secondary); }
+        .edu-detail { color: var(--text-secondary); font-size: 0.85rem; margin-top: 6px; }
+        .edu-detail .course { display: inline-block; background: rgba(90, 255, 130, 0.03); padding: 2px 14px; border-radius: 14px; font-size: 0.7rem; margin: 2px 4px 2px 0; color: var(--text-secondary); border: 1px solid rgba(90, 255, 130, 0.03); }
+        .cert-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+        .cert-item { background: rgba(90, 255, 130, 0.03); padding: 5px 18px; border-radius: 20px; font-size: 0.8rem; display: flex; align-items: center; gap: 6px; border: 1px solid rgba(90, 255, 130, 0.03); color: var(--text-secondary); }
+        .cert-item .year { color: var(--green-mint); font-weight: 600; }
+
+        /* ===== 证书展示 ===== */
+        .cert-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-top: 14px; }
+        .cert-thumb { border-radius: var(--radius-sm); overflow: hidden; cursor: pointer; border: 2px solid rgba(90, 255, 130, 0.08); transition: all 0.4s var(--ease-spring); background: rgba(0, 0, 0, 0.1); position: relative; }
+        .cert-thumb::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(90,255,130,0.1), transparent, rgba(61,214,200,0.05));
+            opacity: 0; transition: opacity 0.4s; pointer-events: none; z-index: 1;
+        }
+        .cert-thumb:hover { border-color: var(--green-neon); transform: translateY(-4px) scale(1.03); box-shadow: 0 16px 40px rgba(90, 255, 130, 0.15); }
+        .cert-thumb:hover::after { opacity: 1; }
+        .cert-thumb img { width: 100%; height: 150px; object-fit: contain; display: block; background: rgba(255, 255, 255, 0.95); padding: 6px; transition: transform 0.5s ease; }
+        .cert-thumb:hover img { transform: scale(1.08); }
+        [data-theme="light"] .cert-thumb img { background: rgba(255, 255, 255, 0.98); }
+
+        /* ===== 画廊 ===== */
+        .gallery-wrapper {
+            position: relative; overflow: hidden; border-radius: var(--radius);
+            mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+        }
+        .gallery-track {
+            display: flex; gap: 16px; width: max-content;
+            animation: marqueeScroll 25s linear infinite;
+        }
+        .gallery-wrapper:hover .gallery-track {
+            animation-play-state: paused;
+        }
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .gallery-card {
+            background: var(--surface); backdrop-filter: blur(8px);
+            border: 1px solid var(--border-subtle); border-radius: var(--radius);
+            overflow: hidden; cursor: pointer; transition: all 0.4s var(--ease-spring);
+            box-shadow: var(--shadow-card); position: relative;
+            flex-shrink: 0; width: 260px;
+        }
+        .gallery-card:hover { box-shadow: 0 20px 60px rgba(90, 255, 130, 0.14); border-color: var(--border-active); transform: translateY(-4px); }
+        .gallery-card .img-wrap {
+            width: 100%; height: 200px; overflow: hidden; position: relative;
+        }
+        .gallery-card .img-wrap img {
+            width: 120%; height: 120%; object-fit: cover; display: block;
+            position: absolute; top: -10%; left: -10%;
+            transition: transform 0.15s ease-out;
+        }
+        .gallery-card:hover .img-wrap img { transform: scale(1.08); }
+        .gallery-card .caption { padding: 10px 14px; font-size: 0.8rem; color: var(--text-secondary); text-align: center; background: rgba(0, 0, 0, 0.12); position: relative; z-index: 1; }
+        [data-theme="light"] .gallery-card .caption { background: rgba(0, 0, 0, 0.03); }
+
+        /* ===== Lightbox ===== */
+        .lightbox { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(0, 0, 0, 0.94); backdrop-filter: blur(12px); align-items: center; justify-content: center; cursor: pointer; }
+        .lightbox.open { display: flex; }
+        .lightbox img { max-width: 88vw; max-height: 82vh; object-fit: contain; border-radius: 8px; box-shadow: 0 0 80px rgba(90, 255, 130, 0.08); animation: zoomIn 0.3s ease; }
+        @keyframes zoomIn { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .lightbox-close { position: absolute; top: 20px; right: 28px; color: #fff; font-size: 2rem; cursor: pointer; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255, 255, 255, 0.08); border: none; transition: background 0.3s; z-index: 10000; }
+        .lightbox-close:hover { background: rgba(255, 255, 255, 0.18); }
+        .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); color: #fff; font-size: 2.5rem; cursor: pointer; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255, 255, 255, 0.06); border: none; transition: all 0.3s; z-index: 10000; }
+        .lightbox-nav:hover { background: rgba(255, 255, 255, 0.15); }
+        .lightbox-prev { left: 20px; }
+        .lightbox-next { right: 20px; }
+        .lightbox-counter { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,0.7); font-size: 0.85rem; font-weight: 500; z-index: 10000; }
+
+        /* ===== 页脚 ===== */
+        .footer { padding: 32px 0 24px; border-top: 1px solid rgba(90, 255, 130, 0.04); margin-top: 20px; position: relative; }
+        .footer-content { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; align-items: start; }
+        .footer-brand { font-size: 1rem; font-weight: 700; background: linear-gradient(135deg, var(--green-mint), var(--green-neon)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .footer-desc { font-size: 0.78rem; color: var(--text-secondary); margin-top: 4px; }
+        .footer-center { text-align: center; }
+        .footer-oss { font-size: 0.85rem; color: var(--gold-light); font-weight: 600; }
+        .footer-license { font-size: 0.72rem; color: var(--text-secondary); margin-top: 4px; }
+        .footer-right { text-align: right; font-size: 0.78rem; color: var(--text-secondary); }
+        .footer-right a { color: var(--green-mint); text-decoration: none; transition: color 0.3s; }
+        .footer-right a:hover { color: var(--green-neon); }
+        .footer-bottom { text-align: center; margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(90, 255, 130, 0.03); font-size: 0.75rem; color: var(--text-secondary); }
+        .footer-deploy { margin-top: 6px; display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+        .footer-deploy a { color: var(--text-secondary); font-size: 0.7rem; text-decoration: none; padding: 3px 12px; border: 1px solid rgba(90, 255, 130, 0.08); border-radius: 14px; transition: all 0.3s; }
+        .footer-deploy a:hover { color: var(--green-neon); border-color: var(--green-mint); }
+
+        /* ===== 返回顶部 ===== */
+        .back-top {
+            position: fixed; bottom: 28px; right: 28px; width: 52px; height: 52px;
+            border-radius: 50%; background: linear-gradient(135deg, var(--green-emerald), var(--green-mint));
+            color: #0a1f0a; border: none; font-size: 1.2rem; cursor: pointer;
+            box-shadow: 0 4px 40px rgba(90, 255, 130, 0.1);
+            transition: all 0.4s var(--ease-spring); opacity: 0; visibility: hidden;
+            transform: translateY(20px) scale(0.8); display: flex; align-items: center;
+            justify-content: center; touch-action: manipulation; z-index: 500;
+        }
+        .back-top.visible { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+        .back-top:hover { transform: translateY(-4px) scale(1.06); box-shadow: 0 8px 50px rgba(90, 255, 130, 0.15); }
+
+        /* ===== 滚动小球指示器 ===== */
+        .scroll-ball-track {
+            position: fixed; right: 12px; top: 15%; bottom: 15%; width: 8px;
+            background: rgba(90, 255, 130, 0.06); border-radius: 4px;
+            z-index: 501; cursor: pointer; transition: opacity 0.4s;
+        }
+        .scroll-ball-track::after {
+            content: ''; position: absolute; inset: 0; border-radius: 4px;
+            background: linear-gradient(to bottom, #6bc47f, #3dd6c8, #70a0ff, #ff8040);
+            opacity: 0.15;
+        }
+        .scroll-ball {
+            position: fixed; right: 11px; width: 22px; height: 22px;
+            background: linear-gradient(135deg, #6bc47f, #3dd6c8, #70a0ff, #ff8040);
+            background-size: 200% 200%; animation: ballShimmer 3s ease-in-out infinite;
+            border-radius: 50%; z-index: 502; cursor: grab;
+            box-shadow: 0 0 24px rgba(90, 255, 130, 0.35), 0 4px 16px rgba(0,0,0,0.3);
+            transition: transform 0.12s ease-out, box-shadow 0.3s;
+            user-select: none; touch-action: none;
+        }
+        .scroll-ball:active { cursor: grabbing; transform: scale(1.3); box-shadow: 0 0 40px rgba(90, 255, 130, 0.5); }
+        .scroll-ball::after {
+            content: ''; position: absolute; width: 8px; height: 8px;
+            background: rgba(255,255,255,0.7); border-radius: 50%;
+            top: 4px; left: 5px; animation: ballHighlight 1.5s ease-in-out infinite alternate;
+        }
+        @keyframes ballShimmer {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+        @keyframes ballHighlight {
+            0% { transform: translate(0, 0); opacity: 0.5; }
+            100% { transform: translate(3px, 2px); opacity: 0.9; }
+        }
+        /* 小球弹跳脉冲 */
+        .scroll-ball.bounce {
+            animation: ballBounce 0.5s var(--ease-spring);
+        }
+        @keyframes ballBounce {
+            0% { transform: scale(1); }
+            30% { transform: scale(0.7); }
+            50% { transform: scale(1.4); }
+            70% { transform: scale(0.85); }
+            100% { transform: scale(1); }
+        }
+
+        /* ===== 下一步引导按钮 ===== */
+        .next-step-btn {
+            position: fixed; bottom: 100px; right: 28px; z-index: 500;
+            background: var(--surface-elevated); backdrop-filter: blur(20px);
+            border: 1.5px solid var(--border-active); border-radius: 30px;
+            color: var(--text-primary); font-size: 0.85rem; font-weight: 600;
+            padding: 10px 22px; cursor: pointer; display: flex; align-items: center;
+            gap: 8px; box-shadow: var(--shadow-elevated);
+            transition: all 0.35s var(--ease-spring); font-family: var(--font);
+            opacity: 0; visibility: hidden; transform: translateY(20px);
+            animation: none;
+        }
+        .next-step-btn.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+        .next-step-btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 16px 48px rgba(90, 255, 130, 0.15); border-color: var(--green-neon); }
+        .next-step-btn .arrow {
+            display: inline-block; transition: transform 0.4s;
+            animation: arrowBounce 0.8s ease-in-out infinite;
+        }
+        @keyframes arrowBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(4px); }
+        }
+        .next-step-btn:hover .arrow { animation: none; transform: translateY(2px); }
+
+        /* ===== 点击爆裂小球 ===== */
+        .burst-ball {
+            position: fixed; pointer-events: none; z-index: 9999;
+            border-radius: 50%; animation: burstOut 0.8s ease-out forwards;
+        }
+        @keyframes burstOut {
+            0% { transform: translate(0, -10px) scale(0); opacity: 1; }
+            30% { transform: translate(var(--bx), var(--by)) scale(1.2); opacity: 0.8; }
+            100% { transform: translate(var(--bx), var(--by)) scale(0); opacity: 0; }
+        }
+
+        /* 移动端隐藏小球轨道 */
+        @media (max-width: 768px) {
+            .scroll-ball-track, .scroll-ball { display: none; }
+            .next-step-btn { bottom: 80px; right: 16px; padding: 8px 18px; font-size: 0.8rem; }
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 768px) {
+            .hero-grid { flex-direction: column-reverse; text-align: center; gap: 24px; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero .subtitle { margin: 10px auto 16px; max-width: 100%; }
+            .hero-tags { justify-content: center; }
+            .hero-actions { justify-content: center; }
+            .hero-avatar { width: 100px; height: 100px; font-size: 2.6rem; }
+            .navbar-links { position: fixed; top: 62px; left: 0; right: 0; background: rgba(7, 26, 7, 0.92); backdrop-filter: blur(16px); flex-direction: column; padding: 12px 20px 20px; gap: 2px; border-bottom: 1px solid rgba(90, 255, 130, 0.04); transform: translateY(-120%); transition: transform 0.35s var(--ease-spring); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); display: flex !important; align-items: stretch; z-index: 999; }
+            .navbar-links.open { transform: translateY(0); }
+            .navbar-links a { padding: 12px 16px; font-size: 0.9rem; border-radius: 12px; }
+            .hamburger { display: flex; }
+            .project-grid { grid-template-columns: 1fr; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .card { padding: 20px 18px; }
+            .tabs-nav button { flex: 1 1 auto; padding: 10px 14px; font-size: 0.8rem; }
+            .highlights-grid { grid-template-columns: 1fr 1fr; }
+            .section { padding: 36px 0 24px; }
+            .footer-content { grid-template-columns: 1fr; text-align: center; gap: 16px; }
+            .footer-right { text-align: center; }
+            .gallery-card { width: 220px; }
+            .gallery-card .img-wrap { height: 150px; }
+            .cert-gallery { grid-template-columns: repeat(2, 1fr); }
+            .cert-thumb img { height: 120px; }
+            .lightbox-nav { width: 44px; height: 44px; font-size: 1.8rem; }
+        }
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.8rem; }
+            .hero-avatar { width: 80px; height: 80px; font-size: 2rem; }
+            .highlights-grid { grid-template-columns: 1fr; }
+            .container { padding: 0 14px; }
+            .section-title { font-size: 1.3rem; }
+            .exp-header h3 { font-size: 0.95rem; }
+            .back-top { width: 44px; height: 44px; font-size: 1rem; bottom: 16px; right: 16px; }
+            .gallery-card { width: 180px; }
+            .gallery-card .img-wrap { height: 130px; }
+            .cert-gallery { grid-template-columns: 1fr; }
+        }
+
+        /* ===== 打印 ===== */
+        @media print {
+            body { background: #fff !important; color: #000 !important; padding-top: 0 !important; }
+            .navbar, .back-top, .hero-actions .btn, .navbar-actions, #particles-canvas, .floating-decorations, .drag-hint, .drag-handle, .lightbox-nav, .lightbox-counter { display: none !important; }
+            .hero { background: #f0faf0 !important; border-bottom: 2px solid #2d7a3a !important; padding: 24px 0 !important; }
+            .hero h1 { background: none !important; -webkit-text-fill-color: #0a1f0a !important; color: #0a1f0a !important; }
+            .hero h1 small { -webkit-text-fill-color: #2d6a3a !important; color: #2d6a3a !important; }
+            .hero .subtitle { color: #1a3a1a !important; }
+            .hero-tags .tag { background: #e8f5e8 !important; color: #1a4a1a !important; border-color: #b8d8b8 !important; }
+            .hero-avatar { background: #2d7a3a !important; color: #fff !important; border-color: #b8d8b8 !important; }
+            .card, .highlight-card, .project-card { background: #fff !important; border: 1px solid #b8d8b8 !important; box-shadow: none !important; backdrop-filter: none !important; break-inside: avoid; }
+            .section-alt { background: #f8fcf8 !important; border-color: #d4e8d4 !important; }
+            .skill-item .bar .fill { background: #2d7a3a !important; }
+            .tabs-nav button[aria-selected="true"] { color: #2d7a3a !important; }
+            .tabs-nav button::after { display: none !important; }
+            .tabs-nav button { color: #333 !important; }
+            .exp-header h3, .project-card h4, .edu-item h3 { color: #0a1f0a !important; }
+            .exp-desc li, .project-card p, .edu-detail, .skill-item .name { color: #1a3a1a !important; }
+            .exp-desc li::before { content: '●' !important; color: #2d7a3a !important; }
+            .cert-item, .edu-detail .course, .skill-tags .tag, .project-card .tags .tag { background: #e8f5e8 !important; color: #1a4a1a !important; border-color: #c8e0c8 !important; }
+            .footer { border-top-color: #d4e8d4 !important; color: #333 !important; }
+            .container { max-width: 100% !important; padding: 0 16px !important; }
+            .card::before, .card::after, .project-card::before, .highlight-card::after, .hero::before, .hero::after { display: none !important; }
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .footer-content { grid-template-columns: 1fr !important; }
+        }
+
+        /* ===== 减少动效 ===== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+            html { scroll-behavior: auto !important; }
+            .hero-tags .tag { animation: none !important; }
+            .hero-avatar { animation: none !important; }
+            .hero-avatar::after { animation: none !important; }
+            .section-title::after { animation: none !important; }
+            .hero::before, .hero::after { animation: none !important; }
+            .card:hover, .highlight-card:hover, .project-card:hover { transform: none !important; }
+            .btn-primary:hover { transform: none !important; }
+            .back-top:hover { transform: none !important; }
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .gallery-track { animation: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== 开门动画覆盖层 ===== -->
+    <div class="door-overlay" id="doorOverlay" aria-hidden="true">
+        <div class="door-panel top" id="doorTop"><div class="door-sparkles" id="sparklesTop"></div></div>
+        <div class="door-seam" id="doorSeam"></div>
+        <div class="door-panel bottom" id="doorBottom"><div class="door-sparkles" id="sparklesBottom"></div></div>
+    </div>
+
+    <!-- ===== 粒子背景 ===== -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- ===== 浮动装饰 ===== -->
+    <div class="floating-decorations" aria-hidden="true">
+        <div class="floating-orb orb-1"></div>
+        <div class="floating-orb orb-2"></div>
+        <div class="floating-orb orb-3"></div>
+        <div class="floating-orb orb-4"></div>
+        <div class="floating-orb orb-5"></div>
+    </div>
+
+    <!-- ===== 拖拽提示条 ===== -->
+    <div class="drag-hint" id="dragHint">
+        <span>🖐️ 拖拽模式已开启 — 拖动卡片调整布局顺序</span>
+        <button id="dragHintClose" aria-label="关闭">✕</button>
+    </div>
+
+    <!-- ===== 导航栏 ===== -->
+    <nav class="navbar" role="navigation" aria-label="主导航">
+        <a href="#" class="navbar-brand">倪诗薇 <span>·</span> 绿野</a>
+        <ul class="navbar-links" id="navLinks" role="menubar">
+            <li role="none"><a href="#hero" role="menuitem" class="active">首页</a></li>
+            <li role="none"><a href="#highlights" role="menuitem">亮点</a></li>
+            <li role="none"><a href="#experience" role="menuitem">经历</a></li>
+            <li role="none"><a href="#projects" role="menuitem">项目</a></li>
+            <li role="none"><a href="#skills" role="menuitem">技能</a></li>
+            <li role="none"><a href="#education" role="menuitem">教育</a></li>
+            <li role="none"><a href="#gallery" role="menuitem">照片</a></li>
+        </ul>
+        <div class="navbar-actions">
+            <button id="dragToggle" aria-label="编辑布局" title="自定义布局">🔀</button>
+            <button id="themeToggle" aria-label="切换深浅色模式" title="切换主题">🌓</button>
+            <button id="printBtn" aria-label="打印简历" title="打印">🖨️</button>
+            <button class="hamburger" id="hamburger" aria-label="切换菜单" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="hero" data-section-theme="green">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h1>倪诗薇<small>知识产权 · 准大一新生</small></h1>
+                    <p class="subtitle" id="typewriter"></p>
+                    <div class="hero-tags reveal reveal-delay-1">
+                        <span class="tag">⚖️ 知识产权</span>
+                        <span class="tag">🤖 AI 训练师</span>
+                        <span class="tag">🐍 Python</span>
+                        <span class="tag">📊 PPT / Excel</span>
+                        <span class="tag">🏸 羽毛球 · 乒乓球</span>
+                    </div>
+                    <div class="hero-actions reveal reveal-delay-2">
+                        <button class="btn btn-primary" id="contactBtn">📞 联系我</button>
+                        <a href="#experience" class="btn btn-outline">查看经历 →</a>
+                    </div>
+                </div>
+                <div class="hero-avatar reveal reveal-right" role="img" aria-label="倪诗薇头像">倪</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 亮点 ===== -->
+    <section class="section" id="highlights" data-section-theme="blue">
+        <div class="container">
+            <h2 class="section-title reveal">核心亮点</h2>
+            <div class="highlights-grid" id="highlightsGrid"></div>
+        </div>
+    </section>
+
+    <!-- ===== 经历 ===== -->
+    <section class="section section-alt" id="experience" data-section-theme="orange">
+        <div class="container">
+            <h2 class="section-title reveal">经历 · 规划</h2>
+            <div class="tabs-nav" role="tablist" id="expTabs"></div>
+            <div id="expPanels"></div>
+        </div>
+    </section>
+
+    <!-- ===== 项目 ===== -->
+    <section class="section" id="projects" data-section-theme="green">
+        <div class="container">
+            <h2 class="section-title reveal">项目 · 规划</h2>
+            <div class="tabs-nav" role="tablist" id="projTabs"></div>
+            <div id="projPanels"></div>
+        </div>
+    </section>
+
+    <!-- ===== 技能 ===== -->
+    <section class="section section-alt" id="skills" data-section-theme="blue">
+        <div class="container">
+            <h2 class="section-title reveal">技能矩阵</h2>
+            <div class="skills-grid" id="skillsGrid"></div>
+        </div>
+    </section>
+
+    <!-- ===== 教育与证书 ===== -->
+    <section class="section" id="education" data-section-theme="orange">
+        <div class="container">
+            <h2 class="section-title reveal">教育 &amp; 证书</h2>
+            <div id="educationContent"></div>
+        </div>
+    </section>
+
+    <!-- ===== 照片展示 ===== -->
+    <section class="section section-alt" id="gallery" data-section-theme="green">
+        <div class="container">
+            <h2 class="section-title reveal">照片展示</h2>
+            <div class="gallery-wrapper"><div class="gallery-track" id="galleryTrack"></div></div>
+        </div>
+    </section>
+
+    <!-- ===== 灯箱 ===== -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose" aria-label="关闭">✕</button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="上一张">‹</button>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="下一张">›</button>
+        <img src="" alt="预览" id="lightboxImg" />
+        <div class="lightbox-counter" id="lightboxCounter"></div>
+    </div>
+
+    <!-- ===== 页脚 ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <p class="footer-brand">倪诗薇 · 绿野简历</p>
+                    <p class="footer-desc">以 AI 赋能知识产权 · 以技术驱动法律效率</p>
+                </div>
+                <div class="footer-center">
+                    <p class="footer-oss">🌿 开源分享 · 单文件部署</p>
+                    <p class="footer-license">MIT License · © 2026</p>
+                </div>
+                <div class="footer-right">
+                    <p>📱 <span id="updateTime"></span></p>
+                    <a href="#" id="copyPhone">📋 复制联系方式</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Made with 🌱 · 自托管友好 · 零外部依赖</p>
+                <div class="footer-deploy">
+                    <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a>
+                    <a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a>
+                    <a href="https://netlify.com" target="_blank" rel="noopener">Netlify</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== 滚动小球指示器 ===== -->
+    <div class="scroll-ball-track" id="scrollBallTrack" aria-hidden="true"></div>
+    <div class="scroll-ball" id="scrollBall" aria-label="滚动指示器"></div>
+
+    <!-- ===== 下一步引导按钮 ===== -->
+    <button class="next-step-btn" id="nextStepBtn" aria-label="下一步">
+        <span id="nextStepLabel">下一页</span>
+        <span class="arrow">↓</span>
+    </button>
+
+    <!-- ===== 返回顶部 ===== -->
+    <button class="back-top" id="backTop" aria-label="返回顶部">↑</button>
+
+    <script>
+        // ============================================================
+        //  增强粒子系统（五彩绿 + 金色粒子 + 鼠标交互）
+        // ============================================================
+        (function particles() {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            let w, h, mouseX = -999, mouseY = -999;
+            const particlesArr = [];
+            const count = window.innerWidth < 768 ? 40 : 80;
+
+            function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+            window.addEventListener('resize', resize);
+            resize();
+
+            document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+            document.addEventListener('mouseleave', () => { mouseX = -999; mouseY = -999; });
+
+            class Particle {
+                constructor() {
+                    this.reset();
+                    this.x = Math.random() * w;
+                    this.y = Math.random() * h;
+                }
+                reset() {
+                    this.size = Math.random() * 2.5 + 1.2;
+                    this.speedX = (Math.random() - 0.5) * 0.6;
+                    this.speedY = (Math.random() - 0.5) * 0.6;
+                    const r = Math.random();
+                    if (r < 0.15) {
+                        this.color = 'rgba(212,168,67,';
+                        this.glowColor = 'rgba(212,168,67,';
+                    } else if (r < 0.25) {
+                        this.color = 'rgba(61,214,200,';
+                        this.glowColor = 'rgba(61,214,200,';
+                    } else {
+                        const greens = ['rgba(60,200,100,', 'rgba(90,255,130,', 'rgba(40,180,80,', 'rgba(120,255,160,', 'rgba(30,160,70,', 'rgba(160,255,190,'];
+                        this.color = greens[Math.floor(Math.random() * greens.length)];
+                        this.glowColor = this.color;
+                    }
+                    this.opacity = Math.random() * 0.3 + 0.1;
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    if (mouseX > -999) {
+                        const dx = this.x - mouseX;
+                        const dy = this.y - mouseY;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 200) {
+                            const force = (1 - dist / 200) * 0.8;
+                            this.x += (dx / dist) * force;
+                            this.y += (dy / dist) * force;
+                        }
+                    }
+                    if (this.x < 0 || this.x > w) this.speedX *= -1;
+                    if (this.y < 0 || this.y > h) this.speedY *= -1;
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color + this.opacity + ')';
+                    ctx.fill();
+                    ctx.shadowColor = this.glowColor + '0.2)';
+                    ctx.shadowBlur = 12;
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                }
+            }
+
+            for (let i = 0; i < count; i++) particlesArr.push(new Particle());
+
+            function drawLines() {
+                for (let i = 0; i < particlesArr.length; i++) {
+                    for (let j = i + 1; j < particlesArr.length; j++) {
+                        const dx = particlesArr[i].x - particlesArr[j].x;
+                        const dy = particlesArr[i].y - particlesArr[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 150) {
+                            ctx.beginPath();
+                            ctx.moveTo(particlesArr[i].x, particlesArr[i].y);
+                            ctx.lineTo(particlesArr[j].x, particlesArr[j].y);
+                            const alpha = (1 - dist / 150) * 0.15;
+                            ctx.strokeStyle = 'rgba(90,255,130,' + alpha + ')';
+                            ctx.lineWidth = 0.6;
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, w, h);
+                particlesArr.forEach(p => { p.update(); p.draw(); });
+                drawLines();
+                requestAnimationFrame(animate);
+            }
+            animate();
+        })();
+
+        // ============================================================
+        //  简历数据
+        // ============================================================
+        const resume = {
+            name: '倪诗薇',
+            phone: '13486087583',
+            subtitle: '跨学科视野的法律人预备役 —— 以 AI 赋能知识产权，以技术驱动法律效率。阿里云达摩院认证 AI 训练师，持续探索「法律 + 人工智能」的交叉前沿。',
+            highlights: [
+                { label: '阿里云达摩院 AI 训练师（初级）', icon: '🌿' },
+                { label: 'AI 工具链 · 提示词工程', icon: '🌱' },
+                { label: '法律 + AI 交叉学科', icon: '🌳' },
+                { label: 'Python / 高阶 PPT', icon: '🌲' },
+                { label: '羽毛球 · 乒乓球', icon: '🏸' }
+            ],
+            skills: {
+                technical: [
+                    { name: 'AI 工具链', level: 85, label: '熟练' },
+                    { name: 'Python', level: 55, label: '进行中' },
+                    { name: '办公软件', level: 80, label: '熟练' },
+                    { name: 'AI 绘图', level: 60, label: '基础' }
+                ],
+                soft: ['快速学习', '跨学科思维', '信息检索', '团队协作', '自驱力', '逻辑表达', '文字功底', 'AI 赋能办公'],
+                domain: ['知识产权法', '民法', '合同法', '著作权法', '专利法', '商标法', 'AI 合规', '法律检索']
+            },
+            certificates: [
+                { name: '阿里云达摩院 AI 训练师（初级）', year: '2026' },
+                { name: '大学英语四级（计划）', year: '2027' },
+                { name: '大学英语六级（计划）', year: '2028' }
+            ],
+            experiences: [{
+                title: '知识产权实习生',
+                org: '律师事务所 · 知识产权方向',
+                date: '规划中 · 2027',
+                tag: '预期',
+                desc: [
+                    '协助合伙人完成商标/专利案件的文书整理与证据汇编，预期提升案件归档效率 30%+',
+                    '运用 AI 工具（Deepseek / Kimi）辅助法律检索，检索时间预计缩短 40%',
+                    '参与知识产权侵权纠纷案件的法律备忘录撰写，为庭审准备提供支持',
+                    '协助处理客户咨询，独立完成初步法律意见书草稿'
+                ]
+            }, {
+                title: '法务助理',
+                org: '互联网公司 · 法务合规部',
+                date: '规划中 · 2027–2028',
+                tag: '预期',
+                desc: [
+                    '协助审核用户协议、隐私政策等法律文件，提出合规修改建议，降低潜在法律风险',
+                    '参与 AI 产品合规性评估，梳理《生成式人工智能服务管理暂行办法》等法规要点',
+                    '运用 Python 脚本自动化整理合同台账，数据处理时间预计压缩 70%',
+                    '协助搭建知识产权资产台账，建立商标/专利状态跟踪机制'
+                ]
+            }],
+            projects: [{
+                title: '基于 AI 的知识产权案例检索工具',
+                tech: 'Python · API · 提示词工程',
+                desc: '结合大语言模型构建案例检索原型，通过提示词优化将摘要准确率提升约 25%。',
+                tags: ['规划中', '原型设计']
+            }, {
+                title: 'AI 驱动 · 法律科普内容创作',
+                tech: 'Midjourney · PPT · AI 自动化',
+                desc: '策划"AI 时代的知识产权新挑战"系列科普课件，运用 AI 绘图，单期制作时间缩减 50%。',
+                tags: ['规划中', '内容创作']
+            }],
+            education: {
+                school: '江西财经大学现代经济管理学院',
+                major: '知识产权专业',
+                degree: '本科',
+                period: '2026.09 – 2030.06',
+                courses: ['知识产权法', '民法总论', '合同法', '著作权法', '专利法', '商标法', '民事诉讼法学', '法律文书写作', '科技法与知识产权管理', '人工智能与法律前沿'],
+                gpa: '即将更新',
+                coreCourses: '即将更新'
+            },
+            interests: ['羽毛球', '乒乓球'],
+            gallery: [
+                { src: 'img_01.jpg', caption: '个人照片' },
+                { src: 'img_02.png', caption: 'Logo 1' },
+                { src: 'img_03.jpg', caption: 'Logo 2' },
+                { src: 'img_04.png', caption: 'Logo 3' },
+                { src: 'img_05.png', caption: 'Logo 4' },
+                { src: 'img_06.png', caption: 'Logo 5' },
+                { src: 'img_07.png', caption: 'Logo 6' },
+                { src: 'img_08.png', caption: 'Logo 7' },
+                { src: 'img_09.png', caption: 'Logo 8' },
+                { src: 'img_10.png', caption: 'Logo 9' },
+                { src: 'img_11.png', caption: 'Logo 10' }
+            ]
+        };
+
+        // ============================================================
+        //  渲染函数
+        // ============================================================
+        function renderHighlights() {
+            const grid = document.getElementById('highlightsGrid');
+            grid.innerHTML = resume.highlights.map((h, i) =>
+                `<div class="highlight-card reveal reveal-delay-${i + 1}">
+                    <span class="num">${h.icon}</span>
+                    <div class="label">${h.label}</div>
+                </div>`
+            ).join('');
+        }
+
+        function renderExperience() {
+            const tabsContainer = document.getElementById('expTabs');
+            const panelsContainer = document.getElementById('expPanels');
+            tabsContainer.innerHTML = resume.experiences.map((exp, idx) =>
+                `<button role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}" aria-controls="exp-panel-${idx}" id="exp-tab-${idx}">${exp.title}</button>`
+            ).join('');
+            panelsContainer.innerHTML = resume.experiences.map((exp, idx) => {
+                const active = idx === 0 ? 'active' : '';
+                return `<div class="tab-panel ${active}" id="exp-panel-${idx}" role="tabpanel" aria-labelledby="exp-tab-${idx}">
+                    <div class="card reveal">
+                        <div class="exp-item">
+                            <div class="exp-header">
+                                <h3>${exp.title} <span class="exp-tag">${exp.tag}</span></h3>
+                                <span class="date">${exp.date}</span>
+                            </div>
+                            <div class="exp-org">${exp.org}</div>
+                            <ul class="exp-desc">${exp.desc.map(d => `<li>${d}</li>`).join('')}</ul>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+            initTabs(tabsContainer, panelsContainer);
+        }
+
+        function renderProjects() {
+            const tabsContainer = document.getElementById('projTabs');
+            const panelsContainer = document.getElementById('projPanels');
+            const categories = ['AI 检索工具', 'AI + 法律科普'];
+            const groups = [resume.projects.slice(0, 2), resume.projects.slice(0, 2)];
+            tabsContainer.innerHTML = categories.map((cat, idx) =>
+                `<button role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}" aria-controls="proj-panel-${idx}" id="proj-tab-${idx}">${cat}</button>`
+            ).join('');
+            panelsContainer.innerHTML = groups.map((group, idx) => {
+                const active = idx === 0 ? 'active' : '';
+                return `<div class="tab-panel ${active}" id="proj-panel-${idx}" role="tabpanel" aria-labelledby="proj-tab-${idx}">
+                    <div class="project-grid">
+                        ${group.map(p => `
+                            <div class="project-card reveal">
+                                <h4>${p.title}</h4>
+                                <div class="tech">${p.tech}</div>
+                                <p>${p.desc}</p>
+                                <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>`;
+            }).join('');
+            initTabs(tabsContainer, panelsContainer);
+        }
+
+        function renderSkills() {
+            const grid = document.getElementById('skillsGrid');
+            const techHtml = `
+                <div class="skill-group reveal">
+                    <h4>🧰 技术技能</h4>
+                    ${resume.skills.technical.map(s => `
+                        <div class="skill-item">
+                            <span class="name">${s.name}</span>
+                            <span class="bar"><span class="fill" style="width:0%"></span></span>
+                            <span class="level">${s.label}</span>
+                        </div>
+                    `).join('')}
+                </div>`;
+            const softHtml = `
+                <div>
+                    <div class="skill-group reveal reveal-delay-1">
+                        <h4>🧠 软技能</h4>
+                        <div class="skill-tags">${resume.skills.soft.map(s => `<span class="tag">${s}</span>`).join('')}</div>
+                    </div>
+                    <div class="skill-group reveal reveal-delay-2" style="margin-top:20px;">
+                        <h4>📌 领域知识</h4>
+                        <div class="skill-tags">${resume.skills.domain.map(s => `<span class="tag">${s}</span>`).join('')}</div>
+                    </div>
+                    <div class="skill-group reveal reveal-delay-3" style="margin-top:20px;">
+                        <h4>🏸 兴趣爱好</h4>
+                        <div class="skill-tags">${resume.interests.map(s => `<span class="tag">${s}</span>`).join('')}</div>
+                    </div>
+                </div>`;
+            grid.innerHTML = techHtml + softHtml;
+
+            const bars = grid.querySelectorAll('.fill');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const targetWidth = resume.skills.technical.find(s => s.name === entry.target.parentElement.previousElementSibling.textContent.trim());
+                        if (targetWidth) entry.target.style.width = targetWidth.level + '%';
+                        else entry.target.style.width = '80%';
+                    }
+                });
+            }, { threshold: 0.3 });
+            bars.forEach(bar => observer.observe(bar));
+        }
+
+        function renderEducation() {
+            const container = document.getElementById('educationContent');
+            const edu = resume.education;
+            container.innerHTML = `
+                <div class="card reveal">
+                    <div class="edu-item">
+                        <h3>${edu.school}</h3>
+                        <span class="meta">${edu.period}</span>
+                    </div>
+                    <div class="edu-item" style="margin-top:-2px;">
+                        <span style="font-weight:500;color:var(--text-primary);">${edu.major} · ${edu.degree}</span>
+                        <span class="meta">法学学士</span>
+                    </div>
+                    <div class="edu-detail">
+                        <strong style="color:var(--text-primary);">主修课程：</strong>
+                        ${edu.courses.map(c => `<span class="course">${c}</span>`).join('')}
+                    </div>
+                    <div style="margin-top:10px;font-size:0.85rem;color:var(--text-secondary);">
+                        GPA：${edu.gpa} ｜ 核心课程：${edu.coreCourses}
+                    </div>
+                </div>
+                <div class="card reveal reveal-delay-1">
+                    <h4 style="font-size:1rem;font-weight:700;margin-bottom:12px;color:var(--text-primary);">📜 证书 & 认证</h4>
+                    <div class="cert-gallery">
+                        <div class="cert-thumb" onclick="openLightbox('img_12.png')">
+                            <img src="img_12.png" alt="AI大学认证证书 1" loading="lazy" />
+                        </div>
+                        <div class="cert-thumb" onclick="openLightbox('img_13.png')">
+                            <img src="img_13.png" alt="AI大学认证证书 2" loading="lazy" />
+                        </div>
+                        <div class="cert-thumb" onclick="openLightbox('img_14.png')">
+                            <img src="img_14.png" alt="AI大学认证证书 3" loading="lazy" />
+                        </div>
+                    </div>
+                    <div class="cert-list" style="margin-top:14px;">
+                        ${resume.certificates.map(c => `<span class="cert-item"><span class="year">${c.year}</span> ${c.name}</span>`).join('')}
+                    </div>
+                    <div style="margin-top:12px;font-size:0.85rem;color:var(--text-secondary);">
+                        🏆 竞赛荣誉：全国大学生版权征文大赛 · 规划中 ｜ "互联网+"创新创业大赛 · 规划中 ｜ 模拟法庭竞赛 · 规划中
+                    </div>
+                    <div style="margin-top:6px;font-size:0.85rem;color:var(--text-secondary);">
+                        📖 持续学习：Python 数据分析 · PPT 高阶设计 · AI 知识管理 · 累计 100+ 学时
+                    </div>
+                </div>`;
+        }
+
+        function renderGallery() {
+            const track = document.getElementById('galleryTrack');
+            const items = resume.gallery.map((item, i) =>
+                `<div class="gallery-card reveal reveal-delay-${(i % 4) + 1}" onclick="openLightbox('${item.src}')">
+                    <div class="img-wrap"><img src="${item.src}" alt="${item.caption}" loading="lazy" decoding="async" /></div>
+                    <div class="caption">${item.caption}</div>
+                </div>`
+            ).join('');
+            // 双份实现无缝循环
+            track.innerHTML = items + items;
+            initGalleryParallax();
+        }
+
+        // ============================================================
+        //  增强 Lightbox（导航 + 键盘 + 触摸）
+        // ============================================================
+        const allLightboxImages = [
+            ...resume.gallery.map(g => g.src),
+            'img_12.png', 'img_13.png', 'img_14.png'
+        ];
+        let currentLightboxIndex = 0;
+
+        function openLightbox(src) {
+            currentLightboxIndex = allLightboxImages.indexOf(src);
+            if (currentLightboxIndex === -1) currentLightboxIndex = 0;
+            updateLightbox();
+            const lb = document.getElementById('lightbox');
+            lb.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function updateLightbox() {
+            document.getElementById('lightboxImg').src = allLightboxImages[currentLightboxIndex];
+            document.getElementById('lightboxCounter').textContent = `${currentLightboxIndex + 1} / ${allLightboxImages.length}`;
+        }
+
+        function closeLightbox() {
+            const lb = document.getElementById('lightbox');
+            lb.classList.remove('open');
+            document.body.style.overflow = '';
+            document.getElementById('lightboxImg').src = '';
+        }
+
+        function lightboxPrev(e) { e.stopPropagation(); currentLightboxIndex = (currentLightboxIndex - 1 + allLightboxImages.length) % allLightboxImages.length; updateLightbox(); }
+        function lightboxNext(e) { e.stopPropagation(); currentLightboxIndex = (currentLightboxIndex + 1) % allLightboxImages.length; updateLightbox(); }
+
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) closeLightbox();
+        });
+        document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+        document.getElementById('lightboxPrev').addEventListener('click', lightboxPrev);
+        document.getElementById('lightboxNext').addEventListener('click', lightboxNext);
+        document.addEventListener('keydown', function(e) {
+            const lb = document.getElementById('lightbox');
+            if (!lb.classList.contains('open')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') { currentLightboxIndex = (currentLightboxIndex - 1 + allLightboxImages.length) % allLightboxImages.length; updateLightbox(); }
+            if (e.key === 'ArrowRight') { currentLightboxIndex = (currentLightboxIndex + 1) % allLightboxImages.length; updateLightbox(); }
+        });
+
+        // 触摸滑动
+        let touchStartX = 0;
+        document.getElementById('lightbox').addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; });
+        document.getElementById('lightbox').addEventListener('touchend', (e) => {
+            const diff = touchStartX - e.changedTouches[0].clientX;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) currentLightboxIndex = (currentLightboxIndex + 1) % allLightboxImages.length;
+                else currentLightboxIndex = (currentLightboxIndex - 1 + allLightboxImages.length) % allLightboxImages.length;
+                updateLightbox();
+            }
+        });
+
+        // ============================================================
+        //  Tabs
+        // ============================================================
+        function initTabs(tabsNav, panelsContainer) {
+            const buttons = tabsNav.querySelectorAll('[role="tab"]');
+            const panels = panelsContainer.querySelectorAll('.tab-panel');
+            function activate(idx) {
+                buttons.forEach((b, i) => {
+                    const isActive = i === idx;
+                    b.setAttribute('aria-selected', isActive);
+                    b.setAttribute('tabindex', isActive ? '0' : '-1');
+                    if (panels[i]) panels[i].classList.toggle('active', isActive);
+                });
+            }
+            buttons.forEach((btn, idx) => {
+                btn.addEventListener('click', () => activate(idx));
+                btn.addEventListener('keydown', (e) => {
+                    const count = buttons.length;
+                    let next = idx;
+                    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); next = (idx + 1) % count; }
+                    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); next = (idx - 1 + count) % count; }
+                    if (next !== idx) { buttons[next].focus(); activate(next); }
+                });
+            });
+            if (buttons.length) activate(0);
+        }
+
+        // ============================================================
+        //  滚动渐显系统
+        // ============================================================
+        function initReveal() {
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+        }
+
+        // ============================================================
+        //  打字机效果
+        // ============================================================
+        function initTypewriter() {
+            const el = document.getElementById('typewriter');
+            const text = resume.subtitle;
+            let i = 0;
+            el.textContent = '';
+            function type() {
+                if (i < text.length) {
+                    el.textContent += text[i];
+                    i++;
+                    setTimeout(type, 40 + Math.random() * 30);
+                } else {
+                    const cursor = document.createElement('span');
+                    cursor.className = 'cursor';
+                    el.appendChild(cursor);
+                }
+            }
+            setTimeout(type, 600);
+        }
+
+        // ============================================================
+        //  3D 卡片倾斜
+        // ============================================================
+        function initTilt() {
+            if (!window.matchMedia('(pointer: fine)').matches) return;
+            const cards = document.querySelectorAll('.card, .project-card, .highlight-card');
+            cards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    card.style.transform = `perspective(1000px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) scale(1.02)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateY(0) rotateX(0) scale(1)';
+                });
+            });
+        }
+
+        // ============================================================
+        //  视差滚动
+        // ============================================================
+        function initParallax() {
+            const orbs = document.querySelectorAll('.floating-orb');
+            const cards = document.querySelectorAll('.card, .highlight-card, .project-card');
+            let ticking = false;
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    requestAnimationFrame(() => {
+                        const scrollY = window.scrollY;
+                        orbs.forEach((orb, i) => {
+                            const speed = 0.03 + i * 0.02;
+                            orb.style.transform = `translateY(${scrollY * speed}px)`;
+                        });
+                        // 卡片微视差：不同卡片不同速度
+                        cards.forEach((card, i) => {
+                            const speed = 0.008 + (i % 3) * 0.006;
+                            const rect = card.getBoundingClientRect();
+                            const windowH = window.innerHeight;
+                            if (rect.top < windowH && rect.bottom > 0) {
+                                const center = rect.top + rect.height / 2;
+                                const offset = (center - windowH / 2) * speed;
+                                card.style.transform = card.style.transform.replace(/translateY\([^)]*\)/, '') + ` translateY(${-offset}px)`;
+                            }
+                        });
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            }, { passive: true });
+        }
+
+        // ============================================================
+        //  拖拽排序系统
+        // ============================================================
+        let dragMode = false;
+        let dragSrcEl = null;
+
+        function initDragSort() {
+            const toggle = document.getElementById('dragToggle');
+            const hint = document.getElementById('dragHint');
+            const sections = document.querySelectorAll('section[id]');
+
+            toggle.addEventListener('click', () => {
+                dragMode = !dragMode;
+                toggle.classList.toggle('active-btn', dragMode);
+                hint.classList.toggle('show', dragMode);
+                sections.forEach(s => {
+                    s.classList.toggle('draggable', dragMode);
+                    s.setAttribute('draggable', dragMode);
+                });
+                document.querySelectorAll('.drag-handle').forEach(h => h.classList.toggle('show', dragMode));
+                if (!dragMode) {
+                    // 保存布局
+                    const order = Array.from(document.querySelectorAll('section[id]')).map(s => s.id);
+                    localStorage.setItem('resumeLayout', JSON.stringify(order));
+                }
+            });
+
+            document.getElementById('dragHintClose').addEventListener('click', () => {
+                dragMode = false;
+                toggle.classList.remove('active-btn');
+                hint.classList.remove('show');
+                sections.forEach(s => {
+                    s.classList.remove('draggable');
+                    s.setAttribute('draggable', false);
+                });
+                document.querySelectorAll('.drag-handle').forEach(h => h.classList.remove('show'));
+                const order = Array.from(document.querySelectorAll('section[id]')).map(s => s.id);
+                localStorage.setItem('resumeLayout', JSON.stringify(order));
+            });
+
+            sections.forEach(section => {
+                section.addEventListener('dragstart', function(e) {
+                    if (!dragMode) { e.preventDefault(); return; }
+                    dragSrcEl = this;
+                    this.classList.add('dragging');
+                    e.dataTransfer.effectAllowed = 'move';
+                    e.dataTransfer.setData('text/plain', this.id);
+                });
+
+                section.addEventListener('dragover', function(e) {
+                    if (!dragMode) return;
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = 'move';
+                    this.classList.add('drag-over');
+                });
+
+                section.addEventListener('dragleave', function() {
+                    this.classList.remove('drag-over');
+                });
+
+                section.addEventListener('drop', function(e) {
+                    if (!dragMode) return;
+                    e.preventDefault();
+                    this.classList.remove('drag-over');
+                    if (dragSrcEl && dragSrcEl !== this) {
+                        const parent = this.parentNode;
+                        const srcIdx = Array.from(parent.children).indexOf(dragSrcEl);
+                        const targetIdx = Array.from(parent.children).indexOf(this);
+                        if (srcIdx < targetIdx) {
+                            parent.insertBefore(dragSrcEl, this.nextSibling);
+                        } else {
+                            parent.insertBefore(dragSrcEl, this);
+                        }
+                    }
+                });
+
+                section.addEventListener('dragend', function() {
+                    this.classList.remove('dragging');
+                    dragSrcEl = null;
+                    document.querySelectorAll('section').forEach(s => s.classList.remove('drag-over'));
+                });
+            });
+
+            // 恢复布局
+            const saved = localStorage.getItem('resumeLayout');
+            if (saved) {
+                try {
+                    const order = JSON.parse(saved);
+                    const parent = document.querySelector('section[id]').parentNode;
+                    const existing = Array.from(document.querySelectorAll('section[id]')).map(s => s.id);
+                    const valid = order.filter(id => existing.includes(id));
+                    if (valid.length === existing.length) {
+                        valid.forEach(id => {
+                            const el = document.getElementById(id);
+                            if (el) parent.appendChild(el);
+                        });
+                    }
+                } catch (e) { /* ignore */ }
+            }
+        }
+
+        // ============================================================
+        //  画廊照片视差：鼠标悬停时照片在框内移动
+        // ============================================================
+        function initGalleryParallax() {
+            if (!window.matchMedia('(pointer: fine)').matches) return;
+            document.querySelectorAll('.gallery-card .img-wrap').forEach(wrap => {
+                const img = wrap.querySelector('img');
+                wrap.addEventListener('mousemove', (e) => {
+                    const rect = wrap.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    img.style.transform = `scale(1.1) translate(${-x * 15}px, ${-y * 15}px)`;
+                });
+                wrap.addEventListener('mouseleave', () => {
+                    img.style.transform = 'scale(1) translate(0, 0)';
+                });
+            });
+        }
+
+        // ============================================================
+        //  鼠标跟随聚光灯
+        // ============================================================
+        function initSpotlight() {
+            let tx = 0, ty = 0, cx = 0, cy = 0;
+            const body = document.body;
+            const spotlight = getComputedStyle(body, '::before');
+            document.addEventListener('mousemove', (e) => {
+                tx = e.clientX;
+                ty = e.clientY;
+                body.classList.add('spotlight-active');
+            });
+            document.addEventListener('mouseleave', () => {
+                body.classList.remove('spotlight-active');
+            });
+            function animate() {
+                cx += (tx - cx) * 0.12;
+                cy += (ty - cy) * 0.12;
+                body.style.setProperty('--spotlight-x', cx + 'px');
+                body.style.setProperty('--spotlight-y', cy + 'px');
+                const style = body.style;
+                style.setProperty('--sx', cx + 'px');
+                style.setProperty('--sy', cy + 'px');
+                requestAnimationFrame(animate);
+            }
+            requestAnimationFrame(animate);
+            // 使用 CSS 自定义属性更新伪元素位置
+            const sheet = document.createElement('style');
+            sheet.textContent = 'body::before { top: var(--sx, 0px) !important; left: var(--sy, 0px) !important; }';
+            document.head.appendChild(sheet);
+        }
+
+        // ============================================================
+        //  滚动进度条
+        // ============================================================
+        function initScrollProgress() {
+            const bar = document.createElement('div');
+            bar.className = 'scroll-progress';
+            document.body.prepend(bar);
+            window.addEventListener('scroll', () => {
+                const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+                const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+                bar.style.width = progress + '%';
+            }, { passive: true });
+        }
+
+        // ============================================================
+        //  磁吸按钮效果
+        // ============================================================
+        function initMagneticButtons() {
+            if (!window.matchMedia('(pointer: fine)').matches) return;
+            document.querySelectorAll('.btn, .navbar-actions button').forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
+                    btn.style.transition = 'transform 0.15s ease-out';
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = 'translate(0, 0)';
+                    btn.style.transition = 'transform 0.4s var(--ease-spring)';
+                });
+            });
+        }
+
+        // ============================================================
+        //  开门动画 + 欢迎仪式（彩虹版）
+        // ============================================================
+        (function() {
+            const door = document.getElementById('doorOverlay');
+            const topPanel = document.getElementById('doorTop');
+            const bottomPanel = document.getElementById('doorBottom');
+            const sparklesTop = document.getElementById('sparklesTop');
+            const sparklesBottom = document.getElementById('sparklesBottom');
+            const sections = document.querySelectorAll('section[id]');
+            let lastSectionId = null;
+            let isAnimating = false;
+            let sparkleTimer = null;
+
+            // 生成门面板上的闪烁星光
+            function generateSparkles(container) {
+                container.innerHTML = '';
+                for (let i = 0; i < 20; i++) {
+                    const s = document.createElement('div');
+                    s.className = 'door-sparkle';
+                    s.style.cssText = `
+                        left: ${Math.random() * 100}%;
+                        top: ${Math.random() * 100}%;
+                        animation-delay: ${Math.random() * 1.5}s;
+                        width: ${2 + Math.random() * 5}px;
+                        height: ${2 + Math.random() * 5}px;
+                    `;
+                    container.appendChild(s);
+                }
+            }
+            generateSparkles(sparklesTop);
+            generateSparkles(sparklesBottom);
+
+            // 彩虹粒子爆发
+            function burstRainbowParticles() {
+                const rainbowColors = [
+                    '#ff4444','#ff6644','#ff8844','#ffaa00','#ffcc00',
+                    '#ffee00','#ccff00','#88ff00','#44ff44','#00ff88',
+                    '#00ffcc','#00eeff','#00ccff','#0088ff','#4444ff',
+                    '#6644ff','#8844ff','#aa44ff','#cc44ff','#ff44cc',
+                    '#ff4488','#ff4466'
+                ];
+                const count = 40;
+                const cx = window.innerWidth / 2;
+                const cy = window.innerHeight / 2;
+                for (let i = 0; i < count; i++) {
+                    const ball = document.createElement('div');
+                    ball.className = 'burst-ball';
+                    const size = 4 + Math.random() * 12;
+                    const angle = (Math.PI * 2 / count) * i;
+                    const distance = 80 + Math.random() * 250;
+                    const bx = Math.cos(angle) * distance;
+                    const by = Math.sin(angle) * distance;
+                    ball.style.cssText = `
+                        width: ${size}px; height: ${size}px;
+                        left: ${cx}px; top: ${cy}px;
+                        background: ${rainbowColors[Math.floor(Math.random() * rainbowColors.length)]};
+                        --bx: ${bx}px; --by: ${by}px;
+                        box-shadow: 0 0 ${size * 4}px ${rainbowColors[Math.floor(Math.random() * rainbowColors.length)]};
+                    `;
+                    document.body.appendChild(ball);
+                    setTimeout(() => ball.remove(), 900);
+                }
+            }
+
+            function triggerDoor(section) {
+                if (isAnimating) return;
+                if (section.id === lastSectionId) return;
+                isAnimating = true;
+                lastSectionId = section.id;
+
+                // 重新生成星光
+                generateSparkles(sparklesTop);
+                generateSparkles(sparklesBottom);
+
+                const theme = section.getAttribute('data-section-theme') || 'green';
+                door.setAttribute('data-section-theme', theme);
+                door.classList.add('active');
+
+                // 门缝虹光出现后开门
+                setTimeout(() => {
+                    door.classList.add('open');
+                    burstRainbowParticles();
+                    setTimeout(() => {
+                        door.classList.remove('open', 'active');
+                        section.classList.add('door-revealed');
+                        isAnimating = false;
+                    }, 900);
+                }, 250);
+            }
+
+            // 欢迎仪式：页面加载后 Hero 开门
+            setTimeout(() => {
+                const hero = document.getElementById('hero');
+                if (hero) {
+                    generateSparkles(sparklesTop);
+                    generateSparkles(sparklesBottom);
+                    door.setAttribute('data-section-theme', 'green');
+                    door.classList.add('active');
+                    setTimeout(() => {
+                        door.classList.add('open');
+                        burstRainbowParticles();
+                        setTimeout(() => {
+                            door.classList.remove('open', 'active');
+                            hero.classList.add('door-revealed');
+                            lastSectionId = 'hero';
+                        }, 900);
+                    }, 300);
+                }
+            }, 400);
+
+            // 滚动时检测——只在 section 真正进入中心时触发
+            const doorObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && entry.intersectionRatio > 0.25) {
+                        triggerDoor(entry.target);
+                    }
+                });
+            }, { threshold: [0.25, 0.5], rootMargin: '-15% 0px -15% 0px' });
+
+            sections.forEach(s => doorObserver.observe(s));
+        })();
+
+        // ============================================================
+        //  交互
+        // ============================================================
+        // 主题切换
+        (function() {
+            const toggle = document.getElementById('themeToggle');
+            const current = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', current);
+            toggle.textContent = current === 'dark' ? '☀️' : '🌙';
+            toggle.addEventListener('click', () => {
+                const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', next);
+                localStorage.setItem('theme', next);
+                toggle.textContent = next === 'dark' ? '☀️' : '🌙';
+            });
+        })();
+
+        // 打印
+        document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+        // 汉堡菜单
+        (function() {
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            hamburger.addEventListener('click', () => {
+                const open = navLinks.classList.toggle('open');
+                hamburger.setAttribute('aria-expanded', open);
+            });
+            navLinks.querySelectorAll('a').forEach(a => {
+                a.addEventListener('click', () => {
+                    navLinks.classList.remove('open');
+                    hamburger.setAttribute('aria-expanded', 'false');
+                });
+            });
+        })();
+
+        // 导航高亮
+        (function() {
+            const links = document.querySelectorAll('#navLinks a');
+            const sections = document.querySelectorAll('section[id]');
+            const update = () => {
+                let current = 'hero';
+                sections.forEach(sec => {
+                    const rect = sec.getBoundingClientRect();
+                    if (rect.top <= 80) current = sec.id;
+                });
+                links.forEach(a => {
+                    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+                });
+            };
+            window.addEventListener('scroll', update, { passive: true });
+            window.addEventListener('load', update);
+        })();
+
+        // 返回顶部
+        (function() {
+            const backTop = document.getElementById('backTop');
+            window.addEventListener('scroll', () => {
+                backTop.classList.toggle('visible', window.scrollY > 300);
+            }, { passive: true });
+            backTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        })();
+
+        // ============================================================
+        //  滚动小球指示器 + 拖拽互动
+        // ============================================================
+        (function() {
+            const ball = document.getElementById('scrollBall');
+            const track = document.getElementById('scrollBallTrack');
+            const sections = document.querySelectorAll('section[id]');
+            const sectionLabels = [];
+            sections.forEach(s => {
+                const h2 = s.querySelector('h2');
+                sectionLabels.push(h2 ? h2.textContent : s.id);
+            });
+
+            let isDragging = false;
+            let startY = 0;
+            let startScroll = 0;
+
+            function updateBallPosition() {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = docHeight > 0 ? scrollTop / docHeight : 0;
+                const trackTop = track.getBoundingClientRect().top;
+                const trackHeight = track.getBoundingClientRect().height;
+                const ballTop = trackTop + progress * trackHeight - ball.offsetHeight / 2;
+                ball.style.top = ballTop + 'px';
+            }
+
+            ball.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                startY = e.clientY;
+                startScroll = window.scrollY;
+                ball.style.transition = 'none';
+                e.preventDefault();
+            });
+
+            ball.addEventListener('touchstart', (e) => {
+                isDragging = true;
+                startY = e.touches[0].clientY;
+                startScroll = window.scrollY;
+                ball.style.transition = 'none';
+                e.preventDefault();
+            }, { passive: false });
+
+            document.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                const deltaY = e.clientY - startY;
+                const trackHeight = track.getBoundingClientRect().height;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const scrollDelta = (deltaY / trackHeight) * docHeight;
+                window.scrollTo({ top: Math.max(0, Math.min(docHeight, startScroll + scrollDelta)) });
+            });
+
+            document.addEventListener('touchmove', (e) => {
+                if (!isDragging) return;
+                const deltaY = e.touches[0].clientY - startY;
+                const trackHeight = track.getBoundingClientRect().height;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const scrollDelta = (deltaY / trackHeight) * docHeight;
+                window.scrollTo({ top: Math.max(0, Math.min(docHeight, startScroll + scrollDelta)) });
+            }, { passive: false });
+
+            document.addEventListener('mouseup', () => {
+                if (isDragging) {
+                    ball.style.transition = 'transform 0.12s ease-out, box-shadow 0.3s';
+                    ball.classList.add('bounce');
+                    setTimeout(() => ball.classList.remove('bounce'), 500);
+                }
+                isDragging = false;
+            });
+
+            document.addEventListener('touchend', () => {
+                if (isDragging) {
+                    ball.style.transition = 'transform 0.12s ease-out, box-shadow 0.3s';
+                    ball.classList.add('bounce');
+                    setTimeout(() => ball.classList.remove('bounce'), 500);
+                }
+                isDragging = false;
+            });
+
+            // 点击轨道跳转到对应 section
+            track.addEventListener('click', (e) => {
+                if (isDragging) return;
+                const rect = track.getBoundingClientRect();
+                const ratio = (e.clientY - rect.top) / rect.height;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                window.scrollTo({ top: ratio * docHeight, behavior: 'smooth' });
+            });
+
+            let ticking = false;
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    requestAnimationFrame(() => { updateBallPosition(); ticking = false; });
+                    ticking = true;
+                }
+            }, { passive: true });
+
+            window.addEventListener('resize', updateBallPosition);
+            updateBallPosition();
+            // 初始弹跳
+            setTimeout(() => { ball.classList.add('bounce'); setTimeout(() => ball.classList.remove('bounce'), 500); }, 1500);
+        })();
+
+        // ============================================================
+        //  下一步引导按钮
+        // ============================================================
+        (function() {
+            const btn = document.getElementById('nextStepBtn');
+            const label = document.getElementById('nextStepLabel');
+            const sections = document.querySelectorAll('section[id]');
+            const sectionNames = [];
+            sections.forEach(s => {
+                const h2 = s.querySelector('h2');
+                sectionNames.push(h2 ? h2.textContent : s.id);
+            });
+
+            function updateNextBtn() {
+                const scrollY = window.scrollY + window.innerHeight / 2;
+                let currentIdx = -1;
+                sections.forEach((s, i) => {
+                    if (s.offsetTop <= scrollY) currentIdx = i;
+                });
+                const nextIdx = currentIdx + 1;
+                if (nextIdx < sections.length) {
+                    btn.classList.add('visible');
+                    label.textContent = sectionNames[nextIdx];
+                } else {
+                    btn.classList.remove('visible');
+                }
+            }
+
+            btn.addEventListener('click', () => {
+                const scrollY = window.scrollY + window.innerHeight / 2;
+                let currentIdx = -1;
+                sections.forEach((s, i) => {
+                    if (s.offsetTop <= scrollY) currentIdx = i;
+                });
+                const nextIdx = currentIdx + 1;
+                if (nextIdx < sections.length) {
+                    sections[nextIdx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // 小球弹跳
+                    const ball = document.getElementById('scrollBall');
+                    if (ball) {
+                        ball.classList.add('bounce');
+                        setTimeout(() => ball.classList.remove('bounce'), 500);
+                    }
+                }
+            });
+
+            let ticking = false;
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    requestAnimationFrame(() => { updateNextBtn(); ticking = false; });
+                    ticking = true;
+                }
+            }, { passive: true });
+            updateNextBtn();
+        })();
+
+        // ============================================================
+        //  点击页面爆裂小球（互动感）
+        // ============================================================
+        (function() {
+            const colors = ['#6bc47f', '#7aff9a', '#3dd6c8', '#70a0ff', '#90c0ff', '#ff8040', '#ffa060', '#e8a840', '#a78bfa', '#e8a0b0'];
+            document.addEventListener('click', (e) => {
+                // 不在按钮/链接/输入框上触发
+                const tag = e.target.tagName.toLowerCase();
+                if (['button', 'a', 'input', 'textarea', 'select'].includes(tag)) return;
+                if (e.target.closest('button, a, input, textarea, select')) return;
+
+                const count = 10 + Math.floor(Math.random() * 10);
+                for (let i = 0; i < count; i++) {
+                    const ball = document.createElement('div');
+                    ball.className = 'burst-ball';
+                    const size = 5 + Math.random() * 14;
+                    const angle = (Math.PI * 2 / count) * i + (Math.random() - 0.5) * 1.2;
+                    const distance = 60 + Math.random() * 120;
+                    const bx = Math.cos(angle) * distance;
+                    const by = Math.sin(angle) * distance - 30;
+                    ball.style.cssText = `
+                        width: ${size}px; height: ${size}px;
+                        left: ${e.clientX}px; top: ${e.clientY}px;
+                        background: ${colors[Math.floor(Math.random() * colors.length)]};
+                        --bx: ${bx}px; --by: ${by}px;
+                        box-shadow: 0 0 ${size * 3}px ${colors[Math.floor(Math.random() * colors.length)]};
+                    `;
+                    document.body.appendChild(ball);
+                    setTimeout(() => ball.remove(), 800);
+                }
+            });
+        })();
+
+        // 复制手机号
+        (function() {
+            const phone = '13486087583';
+            const copyPhone = document.getElementById('copyPhone');
+            const contactBtn = document.getElementById('contactBtn');
+            const doCopy = () => {
+                navigator.clipboard.writeText(phone).then(() => {
+                    showToast('📱 手机号 ' + phone + ' 已复制！');
+                }).catch(() => {
+                    const input = document.createElement('input');
+                    input.value = phone;
+                    document.body.appendChild(input);
+                    input.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(input);
+                    showToast('📱 手机号已复制到剪贴板');
+                });
+            };
+            copyPhone.addEventListener('click', (e) => { e.preventDefault(); doCopy(); });
+            contactBtn.addEventListener('click', doCopy);
+        })();
+
+        // Toast 提示
+        function showToast(msg) {
+            const existing = document.querySelector('.custom-toast');
+            if (existing) existing.remove();
+            const toast = document.createElement('div');
+            toast.className = 'custom-toast';
+            toast.style.cssText = 'position:fixed;top:80px;left:50%;transform:translateX(-50%);z-index:9999;background:var(--surface-elevated);color:var(--text-primary);padding:12px 28px;border-radius:30px;font-size:0.9rem;backdrop-filter:blur(16px);border:1px solid var(--border-active);box-shadow:var(--shadow-elevated);animation:toastIn 0.3s var(--ease-spring);pointer-events:none;';
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.4s';
+                setTimeout(() => toast.remove(), 400);
+            }, 2000);
+        }
+
+        // 更新时间
+        document.getElementById('updateTime').textContent = new Date().toISOString().slice(0, 10);
+
+        // ============================================================
+        //  启动
+        // ============================================================
+        renderHighlights();
+        renderExperience();
+        renderProjects();
+        renderSkills();
+        renderEducation();
+        renderGallery();
+        initReveal();
+        initTypewriter();
+        initTilt();
+        initParallax();
+        initDragSort();
+        initSpotlight();
+        initScrollProgress();
+        initMagneticButtons();
+
+        console.log('🌿 五彩斑斓的绿 · 流光简历 v2.1 已加载');
+        console.log('🌱 暗色/亮色模式 · 粒子系统 · 打字机 · 3D倾斜 · 拖拽布局 · 视差滚动');
+        console.log('✨ 聚光灯 · 画廊视差 · 磁吸按钮 · 滚动进度 · 开源分享');
+    </script>
+</body>
+</html>
